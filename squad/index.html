@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Only 3 Legends</title>
+  <meta name="description" content="A Hinge-style mini dating app for exactly three friend profiles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="partyCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="#choose" aria-label="Only 3 Legends home">
+        <span>3</span>
+        Only 3 Legends
+      </a>
+      <div class="live-chip">
+        <span></span>
+        Invite only
+      </div>
+    </header>
+
+    <section class="choose-screen" id="choose" aria-labelledby="choose-title">
+      <div class="intro">
+        <p class="eyebrow">Hinge, but dangerously limited</p>
+        <h1 id="choose-title">Pick one profile. The algorithm has only three options and too much confidence.</h1>
+        <p>
+          First choose a friend. Then their full profile opens with photos, prompts, likes, pass button,
+          match meter, and cursor-powered 3D movement.
+        </p>
+      </div>
+
+      <div class="choice-grid" id="choiceGrid" aria-label="Choose a profile"></div>
+    </section>
+
+    <section class="profile-screen" id="profile" aria-live="polite" hidden>
+      <div class="profile-toolbar">
+        <button class="icon-button" type="button" id="backButton" aria-label="Back to all profiles">
+          <span aria-hidden="true">&larr;</span>
+        </button>
+        <div>
+          <p class="eyebrow">Now viewing</p>
+          <h2 id="activeName">Friend One</h2>
+        </div>
+        <button class="icon-button" type="button" id="randomButton" aria-label="Open random profile">
+          <span aria-hidden="true">?</span>
+        </button>
+      </div>
+
+      <div class="profile-layout">
+        <article class="phone-frame tilt-card" id="phoneCard">
+          <div class="photo-slider" id="photoSlider"></div>
+          <div class="profile-summary">
+            <div>
+              <p class="eyebrow" id="activeTagline">CEO of accidental confidence</p>
+              <h3><span id="activeProfileName">Friend One</span>, <span id="activeAge">19</span></h3>
+            </div>
+            <div class="like-score">
+              <strong id="activeLikes">0</strong>
+              <span>likes</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="details-panel">
+          <div class="detail-block">
+            <p class="eyebrow">About</p>
+            <p id="activeBio"></p>
+          </div>
+
+          <div class="prompt-stack" id="promptStack"></div>
+
+          <div class="detail-block">
+            <p class="eyebrow">Vitals</p>
+            <div class="info-grid" id="infoGrid"></div>
+          </div>
+
+          <div class="detail-block">
+            <p class="eyebrow">Green flags</p>
+            <div class="pill-row" id="traitRow"></div>
+          </div>
+
+          <div class="compatibility">
+            <div>
+              <p class="eyebrow">Match meter</p>
+              <strong id="matchPercent">87%</strong>
+            </div>
+            <meter id="matchMeter" min="0" max="100" value="87"></meter>
+          </div>
+
+          <div class="action-row">
+            <button class="round-action pass" type="button" id="passButton" aria-label="Pass profile">X</button>
+            <button class="round-action like" type="button" id="likeButton" aria-label="Like profile">Like</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="leaderboard-section" aria-labelledby="rank-title">
+      <div>
+        <p class="eyebrow">Public pressure</p>
+        <h2 id="rank-title">Like leaderboard</h2>
+      </div>
+      <div class="leaderboard" id="leaderboard"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
